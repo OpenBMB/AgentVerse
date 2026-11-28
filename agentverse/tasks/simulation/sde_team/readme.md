@@ -44,7 +44,7 @@ Code tester is a dummy agent. In the current implementation, unit tests are exec
 
 #### Provide problem and unit tests
 
-The code problem and unit tests should be given in `agentverse/tasks/sde_team/sde_team_2players/code_problem.json`. Here is an example.
+The code problem and unit tests should be given in `agentverse/tasks/simulation/sde_team/sde_team_2players/code_problem.json`. Here is an example.
 
 ```json
 {
@@ -60,32 +60,20 @@ The code problem and unit tests should be given in `agentverse/tasks/sde_team/sd
 
 #### Build the configuration file
 
-Run `agentverse/tasks/sde_team/sde_team_2players/build_config.py` to generate `config.yaml`.
+From the repository root, run the configuration builder in its task directory:
 
 ```bash
-cd agentverse/tasks/sde_team/sde_team_2players/
+cd agentverse/tasks/simulation/sde_team/sde_team_2players/
 python build_config.py
 ```
 
 #### Run the session
 
-After generating `config.yaml`, run the `main.py` to start the task.
+Return to the repository root and use the simulation CLI installed with AgentVerse.
 
-```python
-import os
-from agentverse.agentverse import AgentVerse
-from argparse import ArgumentParser
-
-parser = ArgumentParser()
-parser.add_argument("--task", type=str, default="sde_team/sde_team_2players")
-parser.add_argument("--tasks_dir", type=str, default=os.path.join(
-    os.path.dirname(__file__), "agentverse", "tasks"))
-
-args = parser.parse_args()
-agentverse = AgentVerse.from_task(args.task, args.tasks_dir)
-agentverse.run()
+```bash
+agentverse-simulation --tasks_dir agentverse/tasks --task simulation/sde_team/sde_team_2players
 ```
-
 
 ## *sde_team/sde_team_3players*
 
