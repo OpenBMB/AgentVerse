@@ -244,7 +244,7 @@ class OpenAIChat(BaseChatModel):
                     [
                         {
                             "role": "assistant",
-                            "content": response.choices[0].message.content,
+                            "content": response.choices[0].message.content or "",
                         }
                     ]
                 )
@@ -263,12 +263,6 @@ class OpenAIChat(BaseChatModel):
                     )
                 else:
                     self.collect_metrics(response)
-                    logger.log_prompt(
-                        {
-                            "role": "assistant",
-                            "content": response.choices[0].message.content,
-                        }
-                    )
                     return LLMResult(
                         content=response.choices[0].message.content,
                         send_tokens=response.usage.prompt_tokens,
@@ -339,7 +333,7 @@ class OpenAIChat(BaseChatModel):
                     [
                         {
                             "role": "assistant",
-                            "content": response.choices[0].message.content,
+                            "content": response.choices[0].message.content or "",
                         }
                     ]
                 )
@@ -380,12 +374,6 @@ class OpenAIChat(BaseChatModel):
                                 "The returned argument in function call is not valid json."
                             )
                     self.collect_metrics(response)
-                    logger.log_prompt(
-                        {
-                            "role": "assistant",
-                            "content": response.choices[0].message.content,
-                        }
-                    )
                     return LLMResult(
                         function_name=function_name,
                         function_arguments=arguments,
@@ -396,12 +384,6 @@ class OpenAIChat(BaseChatModel):
 
                 else:
                     self.collect_metrics(response)
-                    logger.log_prompt(
-                        {
-                            "role": "assistant",
-                            "content": response.choices[0].message.content,
-                        }
-                    )
                     return LLMResult(
                         content=response.choices[0].message.content,
                         send_tokens=response.usage.prompt_tokens,
